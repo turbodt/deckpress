@@ -20,8 +20,22 @@ over HTTP, or run `npm --prefix ./my-talk run dev` after the first web build to
 preview template changes. Run `deckpress build` again after editing Markdown.
 
 Deckpress requires Node.js 22.12 or later and Pandoc. PDF output also requires
-XeLaTeX with Beamer, and FFmpeg if the deck includes video. PDF-only builds do
-not require the presentation's npm dependencies.
+XeLaTeX with Beamer. PDF and TeX builds need FFmpeg if the deck includes video,
+but do not require the presentation's npm dependencies.
+
+### Export Beamer source
+
+Use `--format tex` to write `output/slides.tex` without running XeLaTeX. If the
+deck includes videos, their extracted PNG frames are saved alongside the `.tex`.
+To compile the source yourself, run XeLaTeX from the presentation directory so
+it can find images under `public/` as well as the extracted frames:
+
+```sh
+deckpress build --input ./my-talk/slides.md --output ./output --format tex
+cd ./my-talk
+xelatex -output-directory=../output ../output/slides.tex
+xelatex -output-directory=../output ../output/slides.tex
+```
 
 ## Edit your presentation
 

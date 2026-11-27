@@ -1,0 +1,29 @@
+/* Animation player ------------------------------------------------------- */
+
+.player__video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.player__actions {
+    position: absolute;
+    top: 152px;
+    right: 76px;
+    z-index: 5;
+    display: flex;
+    gap: 10px;
+}
+
+.player__button {
+    font-size: var(--slide-control-font-size);
+    font-weight: 700;
+    letter-spacing: 1px;
+    box-shadow: var(--elevation-1);
+}
+
+.player__button:hover,
+.player__button:focus-visible {
+    box-shadow: var(--elevation-2);
+    outline: 2px solid var(--presentation-accent);
+}

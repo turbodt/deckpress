@@ -1,0 +1,41 @@
+body.reveal-viewport {
+    background: var(--black);
+}
+
+.reveal .slides > .slide {
+    background: var(--main-background);
+    border-radius: var(--container-border-radius);
+    box-shadow: var(--elevation-2);
+}
+
+.slide__footer {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    border-radius: var(--container-border-radius);
+    padding: calc(0.5 * var(--container-padding));
+
+    color: var(--subtle-text-color);
+    background-color: var(--subtle-background-color);
+    box-shadow: var(--elevation-1);
+}
+
+.deck-hint {
+    position: absolute;
+    right: 18px;
+    bottom: 10px;
+    z-index: 10;
+
+    color: var(--subtle-text-color);
+    font-size: var(--slide-hint-font-size);
+    font-weight: 650;
+    letter-spacing: 1.2px;
+    pointer-events: none;
+    text-shadow: 0 1px 5px var(--main-background);
+}
+
+.deck-hint__separator {
+    padding: 0 5px;
+    color: var(--presentation-accent);
+}

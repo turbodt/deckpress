@@ -1,0 +1,72 @@
+# Deckpress
+
+Convert Markdown into Reveal.js slides and a Beamer PDF using editable templates.
+
+## Quick start
+
+Install the package with npm. To try a local checkout without publishing, run
+`npm pack` in the checkout and install the resulting tarball with
+`npm install -g /path/to/deckpress-0.1.0.tgz`.
+
+```sh
+deckpress init ./my-talk
+npm --prefix ./my-talk install
+deckpress build --input ./my-talk/slides.md --output ./output
+```
+
+The default build writes `output/web/index.html` and `output/slides.pdf`.
+Use `--format web` or `--format pdf` to build just one. Serve the web directory
+over HTTP, or run `npm --prefix ./my-talk run dev` after the first web build to
+preview template changes. Run `deckpress build` again after editing Markdown.
+
+Deckpress requires Node.js 22.12 or later and Pandoc. PDF output also requires
+XeLaTeX with Beamer, and FFmpeg if the deck includes video. PDF-only builds do
+not require the presentation's npm dependencies.
+
+## Edit your presentation
+
+- **Content:** `slides.md`. Separate slides with `---`. An optional
+  `<!-- slide-type: title -->` or `<!-- slide-type: outline -->` selects a layout.
+- **Web template:** `web/styles.css`, `web/main.tsx`, and `web/slides/`.
+  `web/generated/` is regenerated from Markdown; do not edit it by hand.
+- **PDF template:** `beamer/template.tex`. Edit the theme, preamble, or macros,
+  but keep the `% DECKPRESS_SLIDES` line where the slides should appear.
+- **Assets:** put images and videos under `public/` next to the Markdown file.
+  Link to them as `public/my-file.ext`. Each slide can have one `[!animation]`
+  callout; its first Markdown link must point to an existing local MP4. The
+  link label does not matter. Reveal plays the video, and Beamer shows a frame.
+
+`init` copies files into a new or empty directory and never installs packages.
+`build` resolves the templates and assets relative to the Markdown file and
+leaves the editable templates alone. Use a dedicated output directory outside
+the template and asset directories. Deckpress does not generate videos.
+
+Only build projects whose templates you trust: web templates are executable
+code and PDF templates are compiled with LaTeX.
+
+### Style individual callouts and quotes
+
+For a Markdown callout such as `[!warning]`, define an environment named
+`deckpress-warning` after the theme and before `\begin{document}` in
+`beamer/template.tex`. The environment receives the callout title as `#1`:
+
+```tex
+\newenvironment{deckpress-warning}[1]{%
+    \setbeamercolor{block title alerted}{fg=black,bg=orange!35}%
+    \setbeamercolor{block body alerted}{fg=black,bg=orange!10}%
+    \begin{alertblock}{#1}%
+}{%
+    \end{alertblock}%
+}
+```
+
+Define only the types you want to customize. Without an override, callouts use
+the default `block`, `exampleblock`, or `alertblock`. `[!animation]` still
+produces a video frame, not a block. On the web, style the same callout using
+`.callout--warning` in `web/styles.css`.
+
+Plain Markdown quotes use Beamer's `quote` environment and HTML's `blockquote`.
+For a separate quote variant, write `[!quote-source]` as a callout and customize
+`deckpress-quote-source` in Beamer and `.callout--quote-source` in CSS. To omit
+the callout title in Beamer, accept `#1` in the environment definition but do
+not render it.

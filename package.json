@@ -1,0 +1,12 @@
+{
+    "name": "deckpress",
+    "version": "0.1.0",
+    "description": "Build Reveal and Beamer slides from Markdown using editable templates",
+    "bin": {
+        "deckpress": "bin/deckpress.mjs"
+    },
+    "files": ["bin", "lib", "template"],
+    "engines": {
+        "node": ">=22.12.0"
+    }
+}

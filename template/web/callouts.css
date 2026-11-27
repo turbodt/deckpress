@@ -1,0 +1,49 @@
+/* Callouts --------------------------------------------------------------- */
+
+.callout {
+    margin-top: var(--container-block-gap);
+
+    padding-block-end: var(--container-padding);
+
+    border-radius: var(--container-border-radius);
+    background: var(--subtle-background-color);
+    box-shadow: var(--elevation-1);
+}
+
+.callout > * {
+    padding-inline: var(--container-padding);
+}
+
+.callout__title {
+    order: 1;
+
+    font-size: 0.75rem;
+    font-weight: 750;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    border-radius: var(--container-border-radius) var(--container-border-radius) 0 0;
+
+    padding-block: var(--container-padding);
+
+    color: var(--subtle-background-color);
+    background-color: var(--presentation-accent);
+}
+
+.callout p {
+    margin: var(--container-padding) 0 0;
+    font-size: 0.75rem;
+}
+
+.callout .katex-display {
+}
+
+.callout--alert,
+.callout--warning,
+.callout--danger {
+}
+
+.callout--example {
+    background: var(--secondary-pane-background-color-1);
+    box-shadow: var(--elevation-1);
+}

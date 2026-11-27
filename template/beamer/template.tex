@@ -1,0 +1,48 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\usepackage{fontspec}
+\usepackage{adjustbox,booktabs,longtable,array}
+\usepackage{etoolbox}
+\providecommand{\tightlist}{%
+    \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}%
+}
+\providecommand{\pandocbounded}[1]{%
+    \adjustbox{max totalsize={\linewidth}{0.8\textheight}}{#1}%
+}
+
+% Each slide type has its own macro. OutlineSlide and AnimationSlide currently
+% delegate to ContentSlide so their implementation can diverge later without
+% changing the generator.
+
+\newcommand{\ContentSlide}[2]{%
+    \ifstrempty{#1}
+        {\begin{frame}}
+        {\begin{frame}{#1}}%
+    #2
+    \end{frame}
+}
+
+\newcommand{\OutlineSlide}[2]{%
+    \ContentSlide{#1}{#2}%
+}
+
+\newcommand{\AnimationSlide}[2]{%
+    \ContentSlide{#1}{#2}%
+}
+
+\newcommand{\TitleSlide}[2]{%
+    \begin{frame}[plain]
+        \vspace*{\fill}
+        \centering
+        \ifstrempty{#1}{}{\Huge #1\par}
+        \ifstrempty{#2}{}{\vspace{0.75em}\Large #2\par}
+        \vspace{2em}
+    \end{frame}
+}
+
+\begin{document}
+
+% DECKPRESS_SLIDES
+
+\end{document}

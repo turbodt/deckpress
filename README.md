@@ -4,9 +4,9 @@ Convert Markdown into Reveal.js slides and a Beamer PDF using editable templates
 
 ## Quick start
 
-Install the package with npm. To try a local checkout without publishing, run
-`npm pack` in the checkout and install the resulting tarball with
-`npm install -g /path/to/deckpress-0.1.0.tgz`.
+Once Deckpress is published on npm, install it with `npm install -g deckpress`.
+To try a local checkout before publication, run `npm pack` in the checkout
+and install the resulting tarball with `npm install -g ./deckpress-0.2.0.tgz`.
 
 ```sh
 deckpress init ./my-talk
@@ -99,3 +99,16 @@ For a separate quote variant, write `[!quote-source]` as a callout and customize
 `deckpress-quote-source` in Beamer and `.callout--quote-source` in CSS. To omit
 the callout title in Beamer, accept `#1` in the environment definition but do
 not render it.
+
+## Contributing
+
+From a checkout, use `node bin/deckpress.mjs` in place of `deckpress` to try
+your changes. Run `init` into a fresh directory to test template changes,
+install the generated project's npm dependencies, then run `build` as in the
+quick start. Run `npm --prefix ./my-talk run check` after the web build to
+type-check the generated project. The bundled `template/public/sample.mp4`
+is a synthetic test pattern generated with FFmpeg's `testsrc2` filter.
+
+## License
+
+Deckpress is distributed under the [MIT License](LICENSE).

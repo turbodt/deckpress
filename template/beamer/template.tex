@@ -1,6 +1,12 @@
 \documentclass[aspectratio=169]{beamer}
+% Replace "default" with a Beamer theme of your choice, such as Madrid.
 \usetheme{default}
 \setbeamertemplate{navigation symbols}{}
+
+% The default theme has no footer. Uncomment this for slide numbers, or
+% define a custom footer with \setbeamertemplate{footline}{...}.
+% \setbeamertemplate{footline}[frame number]
+
 \usepackage{fontspec}
 \usepackage{adjustbox,booktabs,longtable,array}
 \usepackage{etoolbox}
@@ -31,6 +37,7 @@
     \ContentSlide{#1}{#2}%
 }
 
+% Remove [plain] if you want the title slide to show the theme's footer.
 \newcommand{\TitleSlide}[2]{%
     \begin{frame}[plain]
         \vspace*{\fill}

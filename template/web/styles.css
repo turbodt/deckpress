@@ -1,19 +1,19 @@
-@import './layout.css';
 @import './slides.css';
 @import './callouts.css';
 @import './player.css';
 
 :root {
+    font-size: 24px;
+    --container-padding: 16px;
+    --container-block-gap: 24px;
+    --container-border-radius: 8px;
     --main-background: #ffffff;
     --main-text-color: #172033;
     --subtle-text-color: #475569;
     --subtle-background-color: #eff6ff;
-    --secondary-pane-background-color-1: #ecfdf5;
     --presentation-accent: #1e40af;
     --black: #0f172a;
-    --container-border-radius: 8px;
-    --elevation-1: 0 1px 4px #0f172a22;
-    --elevation-2: 0 4px 12px #0f172a33;
+    --shadow: 0 1px 4px #0f172a22;
     font-family: system-ui, sans-serif;
     color: var(--main-text-color);
 }
@@ -22,12 +22,8 @@
     box-sizing: border-box;
 }
 
-.player__button {
-    padding: 0.5em 0.8em;
-    cursor: pointer;
-}
-
-.deck-hint {
-    color: var(--main-background);
-    text-shadow: 0 1px 4px var(--black);
+body.reveal-viewport {
+    width: 100vw;
+    height: 100vh;
+    background: var(--black);
 }

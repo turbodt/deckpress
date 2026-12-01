@@ -1,13 +1,17 @@
 /* Callouts --------------------------------------------------------------- */
 
+:root {
+    --callout-background: var(--subtle-background-color);
+}
+
 .callout {
     margin-top: var(--container-block-gap);
 
     padding-block-end: var(--container-padding);
 
     border-radius: var(--container-border-radius);
-    background: var(--subtle-background-color);
-    box-shadow: var(--elevation-1);
+    background: var(--callout-background);
+    box-shadow: var(--shadow);
 }
 
 .callout > * {
@@ -15,8 +19,6 @@
 }
 
 .callout__title {
-    order: 1;
-
     font-size: 0.75rem;
     font-weight: 750;
     letter-spacing: 2px;
@@ -35,15 +37,8 @@
     font-size: 0.75rem;
 }
 
-.callout .katex-display {
-}
-
-.callout--alert,
-.callout--warning,
-.callout--danger {
-}
-
-.callout--example {
-    background: var(--secondary-pane-background-color-1);
-    box-shadow: var(--elevation-1);
+/* [!proposition] in Markdown becomes .callout--proposition. Add a rule
+   like this for any other callout type you want to customize. */
+.callout--proposition {
+    --presentation-accent: #40af1e;
 }

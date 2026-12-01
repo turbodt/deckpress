@@ -58,7 +58,23 @@ the template and asset directories. Deckpress does not generate videos.
 Only build projects whose templates you trust: web templates are executable
 code and PDF templates are compiled with LaTeX.
 
+### Add a footer
+
+- **Web:** Add `footer: Your text` to the YAML front matter in `slides.md`.
+  The footer appears on content and outline slides, not on title or video
+  slides. Customize `.slide__footer` in `web/slides.css`.
+- **Beamer (PDF and TeX):** The Markdown `footer:` field only affects the web.
+  In `beamer/template.tex`, after `\usetheme`, uncomment
+  `\setbeamertemplate{footline}[frame number]` for slide numbers or define your
+  own with `\setbeamertemplate{footline}{...}`. Remove `[plain]` from the frame
+  in `\TitleSlide` if you want that footer on the title slide too.
+
 ### Style individual callouts and quotes
+
+On the web, set `--callout-background` in `web/callouts.css` to change the
+default background. For a single type, use its `.callout--<type>` selector.
+The starter slides show how `[!proposition]` uses `.callout--proposition` to
+override the background and add a border.
 
 For a Markdown callout such as `[!warning]`, define an environment named
 `deckpress-warning` after the theme and before `\begin{document}` in
@@ -76,8 +92,7 @@ For a Markdown callout such as `[!warning]`, define an environment named
 
 Define only the types you want to customize. Without an override, callouts use
 the default `block`, `exampleblock`, or `alertblock`. `[!animation]` still
-produces a video frame, not a block. On the web, style the same callout using
-`.callout--warning` in `web/styles.css`.
+produces a video frame, not a block.
 
 Plain Markdown quotes use Beamer's `quote` environment and HTML's `blockquote`.
 For a separate quote variant, write `[!quote-source]` as a callout and customize

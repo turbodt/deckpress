@@ -1,17 +1,13 @@
-import React, {useEffect, useState} from 'react';
+import React, {useEffect} from 'react';
 import {createRoot} from 'react-dom/client';
 import Reveal from 'reveal.js';
-import {deck, Slides, slideCount} from './generated';
+import {deck, Slides} from './generated';
 import {DECK_SLIDE_CHANGE, type DeckSlideChangeDetail} from './deck-events';
 import 'reveal.js/reveal.css';
 import 'katex/dist/katex.min.css';
 import './styles.css';
 
-const total = String(slideCount).padStart(2, '0');
-
 const App: React.FC = () => {
-    const [slide, setSlide] = useState(0);
-
     useEffect(() => {
         document.title = deck.title;
     }, []);
@@ -32,7 +28,6 @@ const App: React.FC = () => {
 
         const syncSlide = () => {
             const current = reveal.getIndices().h;
-            setSlide(current);
             window.dispatchEvent(
                 new CustomEvent<DeckSlideChangeDetail>(DECK_SLIDE_CHANGE, {detail: {index: current}}),
             );
@@ -47,15 +42,9 @@ const App: React.FC = () => {
     }, []);
 
     return (
-        <>
-            <div className="slides">
-                <Slides />
-            </div>
-            <div className="deck-hint" aria-hidden="true">
-                {String(slide + 1).padStart(2, '0')} / {total} <span className="deck-hint__separator">·</span>{' '}
-                ← → TO NAVIGATE
-            </div>
-        </>
+        <div className="slides">
+            <Slides />
+        </div>
     );
 };
 

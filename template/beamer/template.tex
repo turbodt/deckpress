@@ -7,7 +7,13 @@
 % define a custom footer with \setbeamertemplate{footline}{...}.
 % \setbeamertemplate{footline}[frame number]
 
-\usepackage{fontspec}
+% fontspec requires XeLaTeX or LuaLaTeX; use T1 fonts with pdfLaTeX.
+\usepackage{iftex}
+\ifPDFTeX
+    \usepackage[T1]{fontenc}
+\else
+    \usepackage{fontspec}
+\fi
 \usepackage{adjustbox,booktabs,longtable,array}
 \usepackage{etoolbox}
 \providecommand{\tightlist}{%

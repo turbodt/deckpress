@@ -20,8 +20,25 @@ over HTTP, or run `npm --prefix ./my-talk run dev` after the first web build to
 preview template changes. Run `deckpress build` again after editing Markdown.
 
 Deckpress requires Node.js 22.12 or later and Pandoc. PDF output also requires
-XeLaTeX with Beamer. PDF and TeX builds need FFmpeg if the deck includes video,
+a LaTeX installation with Beamer and the selected PDF engine (XeLaTeX by
+default). PDF and TeX builds need FFmpeg if the deck includes video,
 but do not require the presentation's npm dependencies.
+
+### Choose a PDF engine
+
+Use `--pdf-engine xelatex|lualatex|pdflatex` to select the engine when building
+with `--format pdf` or with no format specified. For example:
+
+```sh
+deckpress build --input ./my-talk/slides.md --output ./output --format pdf --pdf-engine lualatex
+```
+
+The option is not accepted with `--format web` or `--format tex`, which do not
+compile a PDF. The starter Beamer template supports all three engines. Existing
+projects keep their own template: to use pdfLaTeX with an older starter, copy
+the `iftex` font setup from the current `template/beamer/template.tex`. Keep any
+custom `fontspec` commands in the XeLaTeX/LuaLaTeX branch. pdfLaTeX supports
+fewer Unicode characters than the other engines.
 
 ### Export Beamer source
 

@@ -8,9 +8,11 @@ import {build} from '../lib/build.mjs';
 const usage = `Usage:
     deckpress init <directory>
     deckpress build --input <markdown> --output <directory> [--format web|pdf|tex]
+                    [--pdf-engine xelatex|lualatex|pdflatex]
 
 Without --format, build generates both web/index.html and slides.pdf.
 Use --format tex to generate slides.tex without compiling it.
+The default PDF engine is xelatex. --pdf-engine only applies when building a PDF.
 `;
 
 try {
@@ -26,18 +28,27 @@ try {
         fs.cpSync(new URL('../template/', import.meta.url), target, {recursive: true, force: false, errorOnExist: true});
         console.log(`Initialized ${target}. Run npm install there before building the web output.`);
     } else if (command === 'build') {
-        const {values: {input, output, format}} = parseArgs({
+        const {values: {input, output, format, 'pdf-engine': pdfEngine}} = parseArgs({
             args,
             options: {
                 input: {type: 'string'},
                 output: {type: 'string'},
                 format: {type: 'string'},
+                'pdf-engine': {type: 'string'},
             },
         });
         if (!input || !output || (format !== undefined && !['web', 'pdf', 'tex'].includes(format))) {
             throw new Error('Build requires --input and --output. Optional --format must be web, pdf, or tex.');
         }
-        build(path.resolve(input), path.resolve(output), format);
+        if (pdfEngine !== undefined) {
+            if (!['xelatex', 'lualatex', 'pdflatex'].includes(pdfEngine)) {
+                throw new Error('--pdf-engine must be xelatex, lualatex, or pdflatex.');
+            }
+            if (format === 'web' || format === 'tex') {
+                throw new Error(`--pdf-engine cannot be used with --format ${format} because it does not build a PDF.`);
+            }
+        }
+        build(path.resolve(input), path.resolve(output), format, pdfEngine);
     } else {
         throw new Error(usage.trimEnd());
     }

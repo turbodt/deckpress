@@ -6,7 +6,7 @@ Convert Markdown into Reveal.js slides and a Beamer PDF using editable templates
 
 Once Deckpress is published on npm, install it with `npm install -g deckpress`.
 To try a local checkout before publication, run `npm pack` in the checkout
-and install the resulting tarball with `npm install -g ./deckpress-0.2.0.tgz`.
+and install the resulting tarball with `npm install -g ./deckpress-0.3.0.tgz`.
 
 ```sh
 deckpress init ./my-talk

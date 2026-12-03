@@ -1,5 +1,5 @@
 {
-    "name": "deckpress",
+    "name": "@turbodt/deckpress",
     "version": "0.3.0",
     "license": "MIT",
     "description": "Build Reveal and Beamer slides from Markdown using editable templates",

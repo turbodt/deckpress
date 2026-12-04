@@ -2,11 +2,19 @@
 
 Convert Markdown into Reveal.js slides and a Beamer PDF using editable templates.
 
-## Quick start
+## Installation
 
-Once Deckpress is published on npm, install it with `npm install -g deckpress`.
-To try a local checkout before publication, run `npm pack` in the checkout
-and install the resulting tarball with `npm install -g ./deckpress-0.3.0.tgz`.
+Deckpress requires Node.js 22.12 or later. To install the latest development
+build from `main`, run:
+
+```sh
+npm install -g https://github.com/turbodt/deckpress/releases/download/dev/deckpress.tgz
+deckpress --help
+```
+
+No GitHub or npm account is required.
+
+## Quick start
 
 ```sh
 deckpress init ./my-talk
@@ -19,7 +27,7 @@ Use `--format web` or `--format pdf` to build just one. Serve the web directory
 over HTTP, or run `npm --prefix ./my-talk run dev` after the first web build to
 preview template changes. Run `deckpress build` again after editing Markdown.
 
-Deckpress requires Node.js 22.12 or later and Pandoc. PDF output also requires
+Building slides requires Pandoc. PDF output also requires
 a LaTeX installation with Beamer and the selected PDF engine (XeLaTeX by
 default). PDF and TeX builds need FFmpeg if the deck includes video,
 but do not require the presentation's npm dependencies.

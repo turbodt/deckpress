@@ -1,0 +1,42 @@
+name: Publish development build
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-dev
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+
+      - name: Pack
+        run: |
+          pack_dir=$(mktemp -d)
+          npm pack --pack-destination "$pack_dir"
+          mv "$pack_dir"/*.tgz "$RUNNER_TEMP/deckpress.tgz"
+
+      - name: Update development release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view dev >/dev/null 2>&1; then
+            gh release upload dev "$RUNNER_TEMP/deckpress.tgz" --clobber
+          else
+            gh release create dev "$RUNNER_TEMP/deckpress.tgz" \
+              --target "$GITHUB_SHA" \
+              --title "Development build" \
+              --notes "The deckpress.tgz asset is automatically rebuilt from main." \
+              --prerelease
+          fi
